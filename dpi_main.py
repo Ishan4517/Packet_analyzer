@@ -18,10 +18,11 @@ logger = logging.getLogger(__name__)
 def main():
     """Main entry point"""
     print("\n")
-    print("╔══════════════════════════════════════════════════════════════╗")
-    print("║                    DPI ENGINE v1.0                            ║")
-    print("║               Deep Packet Inspection System                   ║")
-    print("╚══════════════════════════════════════════════════════════════╝\n")
+    print("=" * 65)
+    print("                    DPI ENGINE v1.0")
+    print("               Deep Packet Inspection System")
+    print("=" * 65)
+    print()
     
     # Parse command-line arguments
     parser = argparse.ArgumentParser(

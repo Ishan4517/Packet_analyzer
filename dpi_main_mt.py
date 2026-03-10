@@ -46,8 +46,9 @@ class LoadBalancer:
                 if job is None:  # Shutdown signal
                     break
                 
-                # Hash packet to select fast path
-                fp_idx = hash(job) % self.fps_per_lb
+                # Hash packet number to select fast path (extract packet_num from tuple)
+                packet, packet_num = job
+                fp_idx = packet_num % self.fps_per_lb
                 
                 # Send to fast path queue
                 try:
@@ -298,10 +299,11 @@ class DPIEngineMultiThreaded(DPIEngine):
 def main():
     """Main entry point for multi-threaded version"""
     print("\n")
-    print("╔══════════════════════════════════════════════════════════════╗")
-    print("║           DPI ENGINE (Multi-threaded) v1.0                    ║")
-    print("║               Deep Packet Inspection System                   ║")
-    print("╚══════════════════════════════════════════════════════════════╝\n")
+    print("=" * 65)
+    print("           DPI ENGINE (Multi-threaded) v1.0")
+    print("               Deep Packet Inspection System")
+    print("=" * 65)
+    print()
     
     # Parse arguments
     parser = argparse.ArgumentParser(description="Multi-threaded DPI Engine")
